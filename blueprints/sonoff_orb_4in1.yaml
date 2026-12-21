@@ -1,0 +1,301 @@
+blueprint:
+  name: SONOFF Orb 4-in-1 (SNZB-01M) - Zigbee2MQTT
+  description: >
+    Gestione del pulsante SONOFF Orb 4-in-1 collegato con Zigbee2MQTT.
+    Scegli il pulsante e, per ognuno dei 4 tasti, cosa fare con la pressione
+    singola, il doppio tap, il triplo tap e la pressione lunga.
+    Le azioni lasciate vuote non fanno nulla.
+  domain: automation
+  source_url: https://github.com/icekaos/home-assistant/blob/main/blueprints/sonoff_orb_4in1.yaml
+  input:
+    pulsante:
+      name: Pulsante
+      description: Il dispositivo SONOFF Orb 4-in-1 in Zigbee2MQTT
+      selector:
+        device:
+          filter:
+            - integration: mqtt
+    tasto_1:
+      name: Tasto 1
+      icon: mdi:numeric-1-circle
+      collapsed: false
+      input:
+        tasto1_single:
+          name: "Tasto 1 - pressione singola"
+          default: []
+          selector:
+            action: {}
+        tasto1_double:
+          name: "Tasto 1 - doppio tap"
+          default: []
+          selector:
+            action: {}
+        tasto1_triple:
+          name: "Tasto 1 - triplo tap"
+          default: []
+          selector:
+            action: {}
+        tasto1_long:
+          name: "Tasto 1 - pressione lunga"
+          default: []
+          selector:
+            action: {}
+    tasto_2:
+      name: Tasto 2
+      icon: mdi:numeric-2-circle
+      collapsed: true
+      input:
+        tasto2_single:
+          name: "Tasto 2 - pressione singola"
+          default: []
+          selector:
+            action: {}
+        tasto2_double:
+          name: "Tasto 2 - doppio tap"
+          default: []
+          selector:
+            action: {}
+        tasto2_triple:
+          name: "Tasto 2 - triplo tap"
+          default: []
+          selector:
+            action: {}
+        tasto2_long:
+          name: "Tasto 2 - pressione lunga"
+          default: []
+          selector:
+            action: {}
+    tasto_3:
+      name: Tasto 3
+      icon: mdi:numeric-3-circle
+      collapsed: true
+      input:
+        tasto3_single:
+          name: "Tasto 3 - pressione singola"
+          default: []
+          selector:
+            action: {}
+        tasto3_double:
+          name: "Tasto 3 - doppio tap"
+          default: []
+          selector:
+            action: {}
+        tasto3_triple:
+          name: "Tasto 3 - triplo tap"
+          default: []
+          selector:
+            action: {}
+        tasto3_long:
+          name: "Tasto 3 - pressione lunga"
+          default: []
+          selector:
+            action: {}
+    tasto_4:
+      name: Tasto 4
+      icon: mdi:numeric-4-circle
+      collapsed: true
+      input:
+        tasto4_single:
+          name: "Tasto 4 - pressione singola"
+          default: []
+          selector:
+            action: {}
+        tasto4_double:
+          name: "Tasto 4 - doppio tap"
+          default: []
+          selector:
+            action: {}
+        tasto4_triple:
+          name: "Tasto 4 - triplo tap"
+          default: []
+          selector:
+            action: {}
+        tasto4_long:
+          name: "Tasto 4 - pressione lunga"
+          default: []
+          selector:
+            action: {}
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: single_button_1
+    id: "Tasto 1 - pressione singola"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: double_button_1
+    id: "Tasto 1 - doppio tap"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: triple_button_1
+    id: "Tasto 1 - triplo tap"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: long_button_1
+    id: "Tasto 1 - pressione lunga"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: single_button_2
+    id: "Tasto 2 - pressione singola"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: double_button_2
+    id: "Tasto 2 - doppio tap"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: triple_button_2
+    id: "Tasto 2 - triplo tap"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: long_button_2
+    id: "Tasto 2 - pressione lunga"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: single_button_3
+    id: "Tasto 3 - pressione singola"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: double_button_3
+    id: "Tasto 3 - doppio tap"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: triple_button_3
+    id: "Tasto 3 - triplo tap"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: long_button_3
+    id: "Tasto 3 - pressione lunga"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: single_button_4
+    id: "Tasto 4 - pressione singola"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: double_button_4
+    id: "Tasto 4 - doppio tap"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: triple_button_4
+    id: "Tasto 4 - triplo tap"
+  - trigger: device
+    domain: mqtt
+    device_id: !input pulsante
+    type: action
+    subtype: long_button_4
+    id: "Tasto 4 - pressione lunga"
+
+actions:
+  - choose:
+      - alias: "Tasto 1 - pressione singola"
+        conditions:
+          - condition: trigger
+            id: "Tasto 1 - pressione singola"
+        sequence: !input tasto1_single
+      - alias: "Tasto 1 - doppio tap"
+        conditions:
+          - condition: trigger
+            id: "Tasto 1 - doppio tap"
+        sequence: !input tasto1_double
+      - alias: "Tasto 1 - triplo tap"
+        conditions:
+          - condition: trigger
+            id: "Tasto 1 - triplo tap"
+        sequence: !input tasto1_triple
+      - alias: "Tasto 1 - pressione lunga"
+        conditions:
+          - condition: trigger
+            id: "Tasto 1 - pressione lunga"
+        sequence: !input tasto1_long
+      - alias: "Tasto 2 - pressione singola"
+        conditions:
+          - condition: trigger
+            id: "Tasto 2 - pressione singola"
+        sequence: !input tasto2_single
+      - alias: "Tasto 2 - doppio tap"
+        conditions:
+          - condition: trigger
+            id: "Tasto 2 - doppio tap"
+        sequence: !input tasto2_double
+      - alias: "Tasto 2 - triplo tap"
+        conditions:
+          - condition: trigger
+            id: "Tasto 2 - triplo tap"
+        sequence: !input tasto2_triple
+      - alias: "Tasto 2 - pressione lunga"
+        conditions:
+          - condition: trigger
+            id: "Tasto 2 - pressione lunga"
+        sequence: !input tasto2_long
+      - alias: "Tasto 3 - pressione singola"
+        conditions:
+          - condition: trigger
+            id: "Tasto 3 - pressione singola"
+        sequence: !input tasto3_single
+      - alias: "Tasto 3 - doppio tap"
+        conditions:
+          - condition: trigger
+            id: "Tasto 3 - doppio tap"
+        sequence: !input tasto3_double
+      - alias: "Tasto 3 - triplo tap"
+        conditions:
+          - condition: trigger
+            id: "Tasto 3 - triplo tap"
+        sequence: !input tasto3_triple
+      - alias: "Tasto 3 - pressione lunga"
+        conditions:
+          - condition: trigger
+            id: "Tasto 3 - pressione lunga"
+        sequence: !input tasto3_long
+      - alias: "Tasto 4 - pressione singola"
+        conditions:
+          - condition: trigger
+            id: "Tasto 4 - pressione singola"
+        sequence: !input tasto4_single
+      - alias: "Tasto 4 - doppio tap"
+        conditions:
+          - condition: trigger
+            id: "Tasto 4 - doppio tap"
+        sequence: !input tasto4_double
+      - alias: "Tasto 4 - triplo tap"
+        conditions:
+          - condition: trigger
+            id: "Tasto 4 - triplo tap"
+        sequence: !input tasto4_triple
+      - alias: "Tasto 4 - pressione lunga"
+        conditions:
+          - condition: trigger
+            id: "Tasto 4 - pressione lunga"
+        sequence: !input tasto4_long
