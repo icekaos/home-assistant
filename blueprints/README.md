@@ -3,6 +3,26 @@
 This folder contains Home Assistant automation blueprints used by this
 configuration.
 
+## SONOFF Orb 4-in-1 (Zigbee2MQTT)
+
+File: `sonoff_orb_4in1.yaml`
+
+Handles the SONOFF Orb 4-in-1 scene button (SNZB-01M) paired with
+Zigbee2MQTT. Pick the button device, then set what each of the 4 keys does on
+single press, double tap, triple tap and long press (16 actions, grouped in one
+collapsible section per key). Actions left empty do nothing.
+
+It uses Zigbee2MQTT device triggers (`domain: mqtt`, `type: action`,
+`subtype: <action>_button_<n>`). A trigger is only discovered by Home Assistant
+after Zigbee2MQTT has received that action once, so press every combination
+once after pairing.
+
+Import it in Home Assistant from:
+
+```text
+https://github.com/icekaos/home-assistant/blob/main/blueprints/sonoff_orb_4in1.yaml
+```
+
 ## Terrace Irrigation System
 
 File: `irrigation_blueprint.yaml`
